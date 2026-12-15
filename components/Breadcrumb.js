@@ -10,6 +10,8 @@ const segmentLabels = {
   contact: "Contact",
   "areas-we-serve": "Areas We Serve",
   "how-to-choose-a-dentist": "How to Choose a Dentist",
+  "privacy-policy": "Privacy Policy",
+  "terms-of-use": "Terms of Use",
 };
 
 export default function Breadcrumb({ serviceNames = {} }) {
