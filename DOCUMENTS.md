@@ -22,6 +22,13 @@ No branch names, code details or web addresses in these three (Sathish's rule). 
 | 5 | **Website Testing Guide** | Sathish | Step-by-step tests: quick check after each update, Google searches (12 tracked keywords), Rich Results / Schema checks, PageSpeed, security, Search Console, 14 AI prompts, Business Profile; testing calendar; expected page titles | [`reports/website-testing-guide-2026-10.pdf`](reports/website-testing-guide-2026-10.pdf) | [`.md`](reports/website-testing-guide-2026-10.md) |
 | 6 | **Design and Speed Fixes: Brief for Akash** | Akash (UI/UX) | Ground rules (SEO work and advertising rules), 16 tasks in priority order (S1, P1–P7, U1–U11) with done-when checks, Lighthouse targets, colour values, what Divya must supply, hand-over checklist | [`reports/akash-ui-ux-brief-2026-10.pdf`](reports/akash-ui-ux-brief-2026-10.pdf) | [`.md`](reports/akash-ui-ux-brief-2026-10.md) |
 
+## December 2026 documents (5 Dec 2026)
+
+| # | Document | For | What it is | PDF | Other formats |
+|---|---|---|---|---|---|
+| 7 | **Google Business Profile: Changes for Your Approval** | Divya | Profile today vs proposed for every field, the non-compliant 19 Nov post and its replacement, description (629 chars), 15 services, review-reply style, 4 December posts, photos, approvals needed | [`reports/gbp-changes-2026-12.pdf`](reports/gbp-changes-2026-12.pdf) | [`.md`](reports/gbp-changes-2026-12.md) |
+| 8 | **SEO Improvement Plan: December 2026** | Divya | Status on 5 Dec (22 pages OK, headers OK, domain renewed to 13 Nov 2027), week-by-week plan (GBP, Bing/Apple, directories, Search Console, December audit), website updates, design-team items still open, needs | [`reports/seo-plan-2026-12.pdf`](reports/seo-plan-2026-12.pdf) | [`.md`](reports/seo-plan-2026-12.md) |
+
 ## Task review documents (before/after, for approval)
 
 | Task | Document | What it shows |
