@@ -1,4 +1,4 @@
-import { SITE_URL, absoluteUrl, practiceInfo } from "./config";
+import { SITE_URL, absoluteUrl, practiceInfo, socialProfiles } from "./config";
 
 const CLINIC_ID = `${SITE_URL}/#clinic`;
 
@@ -31,6 +31,7 @@ export function clinicSchema() {
     address: postalAddress,
     geo: { "@type": "GeoCoordinates", ...practiceInfo.geo },
     hasMap: practiceInfo.googleMapsUrl,
+    sameAs: [practiceInfo.googleMapsUrl, socialProfiles.facebook, socialProfiles.instagram],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -53,6 +54,7 @@ export function doctorSchema(member) {
     jobTitle: member.title,
     description: member.bio,
     knowsAbout: member.specialty,
+    sameAs: [socialProfiles.linkedin, socialProfiles.x],
     worksFor: clinicRef,
   };
 }

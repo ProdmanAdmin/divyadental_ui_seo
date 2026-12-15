@@ -8,7 +8,7 @@ export function absoluteUrl(path = "/") {
 }
 
 // Date the site content was last updated — used as the sitemap lastModified. Update when pages change.
-export const CONTENT_UPDATED = "2026-12-08";
+export const CONTENT_UPDATED = "2026-12-15";
 
 export const Experience_count = 10;
 export const Client_count = 1000;
@@ -53,6 +53,15 @@ export const testimonials = [
       "Professional treatment and friendly staff. One of the best dental clinics in Chitlapakkam.",
   },
 ];
+
+// Real social profiles, shown in the footer and given to Google as sameAs (T8, A4).
+// Shared by the designer in Dec 2026; Divya to confirm they are the clinic's official accounts.
+export const socialProfiles = {
+  facebook: "https://www.facebook.com/profile.php?id=61592043034557",
+  instagram: "https://www.instagram.com/phoenxdental_chitlapakkam/",
+  x: "https://x.com/divi24www",
+  linkedin: "https://www.linkedin.com/in/divya-subramanyam-dr-divya-s-divya-reddy-968411172/",
+};
 
 export const whatsappUrl = `https://wa.me/919003226380?text=${encodeURIComponent(message)}`;
 

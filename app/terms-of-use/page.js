@@ -67,7 +67,7 @@ export default function TermsOfUsePage() {
         <Breadcrumb />
 
         <h1 className="text-4xl font-bold text-primary mb-2">Terms of Use</h1>
-        <p className="text-sm text-gray-400 mb-8">Last updated: December 2026</p>
+        <p className="text-sm text-gray-500 mb-8">Last updated: December 2026</p>
         <p className="text-lg text-gray-600 mb-10">
           Please read these terms before using the {practiceInfo.name} website.
         </p>

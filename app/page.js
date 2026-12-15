@@ -109,7 +109,7 @@ export default function Home() {
                   width={600}
                   className="rounded-2xl cursor-pointer"
                   src="/images/rate_us.webp"
-                  alt="Rate us"
+                  alt="Rate us on Google"
                 />
               </a>
             </div>

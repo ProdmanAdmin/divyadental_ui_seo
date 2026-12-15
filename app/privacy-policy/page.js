@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
         <Breadcrumb />
 
         <h1 className="text-4xl font-bold text-primary mb-2">Privacy Policy</h1>
-        <p className="text-sm text-gray-400 mb-8">Last updated: December 2026</p>
+        <p className="text-sm text-gray-500 mb-8">Last updated: December 2026</p>
         <p className="text-lg text-gray-600 mb-10">
           This page explains what information {practiceInfo.name} collects when you use this website, how we use it, and
           how we keep it safe.

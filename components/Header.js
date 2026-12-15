@@ -23,7 +23,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto flex justify-between items-center p-4">
         <Link href="/" className="flex gap-3 items-center min-w-0 flex-1 mr-2">
           <Image src="/images/Logo.jpeg" alt={`${practiceInfo.name} logo`} width={48} height={48} className="w-12 h-12 object-contain flex-shrink-0" />
-          <span className="text-xl font-bold text-primary truncate">{practiceInfo.name}</span>
+          <span className="text-base sm:text-xl leading-tight font-bold text-primary">{practiceInfo.name}</span>
         </Link>
 
         <nav className="space-x-6 hidden md:flex items-center flex-shrink-0">
@@ -50,7 +50,7 @@ export default function Header() {
         <div className="flex items-center gap-1 md:hidden flex-shrink-0">
           <a
             href={`tel:${practiceInfo.phone.replace(/\s/g, "")}`}
-            className="p-2 rounded-md text-primary"
+            className="p-3 rounded-md text-primary"
             aria-label={`Call ${practiceInfo.name}`}
           >
             <FiPhone className="w-5 h-5" />

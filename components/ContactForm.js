@@ -139,7 +139,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="email" className="block text-sm font-medium mb-1">
-          Email Address <span className="text-gray-400 font-normal">(optional)</span>
+          Email Address <span className="text-gray-500 font-normal">(optional)</span>
         </label>
         <input
           id="email"
@@ -175,7 +175,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="preferred-date" className="block text-sm font-medium mb-1">
-          Preferred Appointment Date <span className="text-gray-400 font-normal">(optional)</span>
+          Preferred Appointment Date <span className="text-gray-500 font-normal">(optional)</span>
         </label>
         <input
           id="preferred-date"
@@ -195,7 +195,7 @@ export default function ContactForm() {
         type="submit"
         className="bg-primary text-white px-8 py-3 rounded-xl shadow hover:scale-105 transition font-medium"
       >
-        Submit
+        Send via WhatsApp
       </button>
     </form>
   );

@@ -1,27 +1,27 @@
 import Link from "next/link";
 import { FaFacebookF, FaXTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { FiPhone, FiMail, FiMapPin } from "react-icons/fi";
-import { practiceInfo } from "../app/utils/config";
+import { practiceInfo, socialProfiles } from "../app/utils/config";
 
 const socialLinks = [
   {
     icon: FaFacebookF,
-    href: "https://www.facebook.com/share/1DReBznFac/",
+    href: socialProfiles.facebook,
     label: `${practiceInfo.name} on Facebook`,
   },
   {
     icon: FaXTwitter,
-    href: "https://x.com/divi24www",
+    href: socialProfiles.x,
     label: `${practiceInfo.name} on X`,
   },
   {
     icon: FaInstagram,
-    href: "https://www.instagram.com/phoenxdental_chitlapakkam/",
+    href: socialProfiles.instagram,
     label: `${practiceInfo.name} on Instagram`,
   },
   {
     icon: FaLinkedinIn,
-    href: "https://www.linkedin.com/in/divya-subramanyam-dr-divya-s-divya-reddy-968411172/",
+    href: socialProfiles.linkedin,
     label: "Dr. Divya S on LinkedIn",
   },
 ];
@@ -43,7 +43,7 @@ export default function Footer() {
 
         {/* Brand */}
         <div className="md:col-span-1">
-          <p className="text-xl font-semibold text-pink-500 mb-4 [font-family:var(--font-heading)]">
+          <p className="text-xl font-semibold text-primary mb-4 [font-family:var(--font-heading)]">
             {practiceInfo.tagline}
           </p>
           <p className="text-sm text-gray-500 mb-6">
