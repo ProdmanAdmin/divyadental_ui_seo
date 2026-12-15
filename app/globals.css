@@ -143,3 +143,16 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Netlify's free plan adds a "Powered by Netlify" badge (202 x 64 px, bottom right) that cannot be
+   hidden on this plan. On phones it covered the WhatsApp and Book buttons. While the badge is on the
+   page, the contact bar gets a white strip underneath for the badge, so no button is covered.
+   If the badge goes away (paid plan), the bar returns to normal on its own. */
+@media (max-width: 767px) {
+  html:has(#nl-badge-frame) .contact-bar {
+    padding-bottom: 64px;
+  }
+  html:has(#nl-badge-frame) body {
+    padding-bottom: calc(5rem + 64px);
+  }
+}
