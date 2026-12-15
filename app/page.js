@@ -41,25 +41,23 @@ export default function Home() {
           <div className="max-w-7xl mx-auto flex flex-col p-6 lg:p-0 md:gap-10 gap-20">
 
             <section className="max-w-7xl mx-auto md:px-20 md:py-10 grid md:grid-cols-2 gap-10 items-center">
-              <FadeUp delay={0.3}>
-                <div className="animate-fadeIn">
-                  <h1 className="text-sm font-semibold uppercase tracking-wide text-pink-700 mb-2">
-                    Dental Clinic in Chitlapakkam, Chennai
-                  </h1>
-                  <p className="text-4xl font-bold mb-4 [font-family:var(--font-heading)]">
-                    Rejuvenating Smiles...
-                  </p>
-                  <p className="mb-6 text-lg">
-                    Gentle dental care for children and adults, led by Dr. Divya S, BDS, MDS. Book your appointment and discover the Phoenix Dental Care difference.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="w-fit inline-block bg-primary text-white px-6 py-3 rounded-xl shadow hover:scale-105 transition"
-                  >
-                    Book Appointment
-                  </Link>
-                </div>
-              </FadeUp>
+              <div className="animate-fade-in">
+                <h1 className="text-sm font-semibold uppercase tracking-wide text-pink-700 mb-2">
+                  Dental Clinic in Chitlapakkam, Chennai
+                </h1>
+                <p className="text-4xl font-bold mb-4 [font-family:var(--font-heading)]">
+                  Rejuvenating Smiles...
+                </p>
+                <p className="mb-6 text-lg">
+                  Gentle dental care for children and adults, led by Dr. Divya S, BDS, MDS. Book your appointment and discover the Phoenix Dental Care difference.
+                </p>
+                <Link
+                  href="/contact"
+                  className="w-fit inline-block bg-primary text-white px-6 py-3 rounded-xl shadow hover:scale-105 transition"
+                >
+                  Book Appointment
+                </Link>
+              </div>
               <TreatmentHero />
             </section>
 
@@ -110,7 +108,7 @@ export default function Home() {
                   height={400}
                   width={600}
                   className="rounded-2xl cursor-pointer"
-                  src="/images/rate_us.jpeg"
+                  src="/images/rate_us.webp"
                   alt="Rate us"
                 />
               </a>

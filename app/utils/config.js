@@ -8,15 +8,15 @@ export function absoluteUrl(path = "/") {
 }
 
 // Date the site content was last updated — used as the sitemap lastModified. Update when pages change.
-export const CONTENT_UPDATED = "2026-10-25";
+export const CONTENT_UPDATED = "2026-12-08";
 
 export const Experience_count = 10;
 export const Client_count = 1000;
 
 export const Offers = [
     "Free consultation on your first visit",
-    "Upto 700 on your first treatment",
-    "Referal program: Refer three family and friendsand they get three polishing on their first visit",
+    "Up to 700 on your first treatment",
+    "Referral program: Refer three family and friends and they get three polishing on their first visit",
 ]
 
 const message = `

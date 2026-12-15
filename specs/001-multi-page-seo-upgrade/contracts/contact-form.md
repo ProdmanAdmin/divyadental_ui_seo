@@ -2,16 +2,16 @@
 
 **Date**: 2026-07-08 | **Plan**: [plan.md](../plan.md)
 
-The contact form collects appointment inquiry data and submits it via Netlify Forms to the clinic.
+The contact form collects appointment inquiry data and opens WhatsApp with a prefilled message to the clinic. The patient must review and send the message in WhatsApp; opening the link does not deliver it.
 
 ## Form Identity
 
 | Attribute | Value |
 |-----------|-------|
-| HTML name | `contact` |
-| Netlify attribute | `data-netlify="true"` |
-| Submission URL | Handled by Netlify (same page URL, POST) |
-| Notification recipient | Site owner email configured in Netlify dashboard |
+| Delivery method | WhatsApp click-to-chat (`https://wa.me/<clinic-number>?text=...`) |
+| Recipient | Clinic WhatsApp number from `practiceInfo.phone` |
+| User action | Review the prefilled message and tap Send in WhatsApp |
+| Server/API | Not required |
 
 ## Fields
 
@@ -20,27 +20,33 @@ The contact form collects appointment inquiry data and submits it via Netlify Fo
 | `name` | Full Name | text | Yes | Non-empty |
 | `phone` | Phone Number | tel | Yes | Non-empty; numeric |
 | `email` | Email Address | email | No | Valid email format if provided |
-| `treatment` | Treatment / Service of Interest | text | No | Free text |
-| `message` | Message or Question | textarea | Yes | Non-empty |
+| `message` | Message / Treatment Interest | textarea | Yes | At least 10 characters |
 | `preferred-date` | Preferred Appointment Date | date | No | Today or future date |
-| `form-name` | *(hidden)* | hidden | Yes (Netlify) | Value: `"contact"` |
 
 ## States
 
 | State | UI Behavior |
 |-------|------------|
 | Idle | Form visible with empty fields |
-| Submitting | Submit button shows loading indicator; fields disabled |
-| Success | Form replaced with a confirmation message: "Thank you! We've received your message and will contact you shortly to confirm your appointment." |
-| Error | Inline error messages under invalid fields; general error toast if submission fails |
+| Idle | Form visible with empty fields |
+| Invalid | Inline validation errors; no WhatsApp link is opened |
+| Handoff | Opens WhatsApp with the clinic number and form details; page explains that the patient must review and tap Send |
 
 ## Validation Rules
 
-- `name`: required, min 2 characters
-- `phone`: required, digits only, min 10 characters
+- `name`: required, at least 2 characters
+- `phone`: required, at least 10 digits (spaces are ignored)
 - `email`: optional, must match email pattern if provided
-- `message`: required, min 10 characters
+- `message`: required, at least 10 characters
 - `preferred-date`: optional, must be today or a future date
+
+## Message Contents
+
+The prefilled message includes the clinic name, patient name, phone, message, and preferred date when provided. Email is included only when provided. Field values are URL-encoded before being added to the WhatsApp link.
+
+## Delivery Limitation
+
+The website cannot confirm that WhatsApp opened or that the patient sent the message. Do not display a success state claiming the clinic received the enquiry. The handoff view includes a direct WhatsApp link in case opening a new tab was blocked.
 
 ## Accessibility
 

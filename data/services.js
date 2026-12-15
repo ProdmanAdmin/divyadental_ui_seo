@@ -11,7 +11,7 @@ const categoryEntries = [
     summary: "Protect your smile before problems begin with routine check-ups, cleaning, fluoride, and sealants.",
     description:
       "Protect your smile before problems begin. Our preventive care includes routine check-ups, professional cleaning, fluoride application, and sealants to maintain strong and healthy teeth. Early detection and consistent care are the foundation of lifelong oral health.",
-    imageSrc: "/images/preventive.jpeg",
+    imageSrc: "/images/preventive.webp",
     category: "preventive",
   },
   {
@@ -25,7 +25,7 @@ const categoryEntries = [
     summary: "Enhance your smile with teeth whitening, veneers, and smile design tailored to boost your confidence.",
     description:
       "Enhance your smile's beauty with safe and effective cosmetic treatments like teeth whitening, veneers, and smile design — tailored to boost your confidence. Our cosmetic procedures are designed to complement your natural features and deliver stunning, lasting results.",
-    imageSrc: "/images/cosmetic.jpg",
+    imageSrc: "/images/cosmetic.webp",
     category: "cosmetic",
   },
   {
@@ -39,7 +39,7 @@ const categoryEntries = [
     summary: "Restore damaged or missing teeth with fillings, crowns, bridges, and dental implants.",
     description:
       "Restore damaged or missing teeth with advanced restorations, including tooth-colored fillings, crowns, bridges, and dental implants for a natural look and feel. We use the latest materials and techniques to rebuild your smile's strength and appearance.",
-    imageSrc: "/images/restorative.jpeg",
+    imageSrc: "/images/restorative.webp",
     category: "restorative",
   },
   {
@@ -53,7 +53,7 @@ const categoryEntries = [
     summary: "Correct misaligned teeth and improve your bite with traditional braces or clear aligners.",
     description:
       "Correct misaligned teeth and improve your bite with traditional braces or clear aligners for a confident, well-aligned smile. We offer both conventional metal braces and modern clear aligner options to suit your lifestyle and clinical needs.",
-    imageSrc: "/images/braces.jpg",
+    imageSrc: "/images/braces.webp",
     category: "specialty",
   },
   {
@@ -67,7 +67,7 @@ const categoryEntries = [
     summary: "Replace missing teeth with dentures, bridges, or implants — restoring function and confidence.",
     description:
       "Replace missing teeth with lifelike options such as dentures, bridges, or implants — restoring both function and confidence. Missing teeth affect chewing, speech, and self-esteem. Our replacement solutions are natural-looking, durable, and designed to last.",
-    imageSrc: "/images/tooth_replacement.jpg",
+    imageSrc: "/images/tooth_replacement.webp",
     category: "restorative",
     faqs: [
       { question: "Dentures, bridge or implant: what is the difference?", answer: "Dentures are removable replacement teeth. A bridge is fixed in place and supported by the neighbouring teeth. An implant replaces the tooth root with a titanium post that holds a crown, without relying on the neighbouring teeth." },
@@ -89,7 +89,7 @@ const treatmentEntries = [
     summary: "Save your natural teeth with comfortable, precise root canal procedures using advanced technology.",
     description:
       "Root canal treatment removes infected or damaged pulp tissue from inside a tooth, eliminating pain and preventing the spread of infection. Using modern techniques and gentle anaesthesia, the procedure is far more comfortable than its reputation suggests and remains the best way to save a severely infected natural tooth.",
-    imageSrc: "/images/root_canal.jpg",
+    imageSrc: "/images/root_canal.webp",
     heroAlt: "Dentist performing root canal treatment",
     category: "specialty",
     doctorId: "dr-divya",
@@ -129,7 +129,7 @@ const treatmentEntries = [
     summary: "Replace missing teeth permanently with natural-looking dental implants that feel and function like your own teeth.",
     description:
       "Dental implants are titanium posts surgically placed into the jawbone to act as artificial tooth roots. Once fused with the bone, they support realistic-looking crowns that are virtually indistinguishable from natural teeth. Unlike dentures or bridges, implants are a permanent solution that preserves bone structure and restores full chewing function.",
-    imageSrc: "/images/tooth_replacement.jpg",
+    imageSrc: "/images/tooth_replacement.webp",
     heroAlt: "Dental implant model showing titanium post and crown",
     category: "restorative",
     doctorId: "dr-divya",
@@ -169,7 +169,7 @@ const treatmentEntries = [
     summary: "Brighten your smile with safe, professional teeth whitening treatments tailored to your needs.",
     description:
       "Professional teeth whitening uses clinically proven whitening agents to lighten the shade of your teeth by several tones in a single visit. Unlike over-the-counter kits, in-clinic whitening is carefully controlled to maximise effectiveness while protecting your gums and enamel. The result is a noticeably brighter, more confident smile.",
-    imageSrc: "/images/cosmetic.jpg",
+    imageSrc: "/images/cosmetic.webp",
     heroAlt: "Patient smiling after professional teeth whitening treatment",
     category: "cosmetic",
     doctorId: "dr-divya",
@@ -209,7 +209,7 @@ const treatmentEntries = [
     summary: "Straighten your teeth discreetly with custom clear aligners — removable, comfortable, and virtually invisible.",
     description:
       "Invisible aligners are a series of custom-made, clear plastic trays that gradually shift your teeth into the desired position. Nearly undetectable when worn, they offer a discreet alternative to traditional braces. Because they are removable, eating, brushing, and flossing remain completely normal throughout treatment.",
-    imageSrc: "/images/braces.jpg",
+    imageSrc: "/images/braces.webp",
     heroAlt: "Clear invisible aligner tray for orthodontic treatment",
     category: "specialty",
     doctorId: "dr-divya",
@@ -249,7 +249,7 @@ const treatmentEntries = [
     summary: "Achieve a well-aligned, confident smile with traditional braces — effective for all ages and suitable for complex cases.",
     description:
       "Braces use brackets and archwires to apply gentle, controlled pressure to teeth over time, gradually moving them into the correct position. They are one of the most time-tested orthodontic treatments and can address complex bite issues, significant crowding, and spacing that may not be suitable for aligners alone.",
-    imageSrc: "/images/braces.jpg",
+    imageSrc: "/images/braces.webp",
     heroAlt: "Orthodontic braces treatment",
     category: "specialty",
     doctorId: "dr-divya",
@@ -289,7 +289,7 @@ const treatmentEntries = [
     summary: "Gentle dental care for children, creating a positive experience from their very first visit.",
     description:
       "Paediatric dentistry focuses on the oral health of children from infancy through adolescence. Dr. Divya's specialised training in Paediatric and Preventive Dentistry, combined with a calm and reassuring approach, helps children feel safe and comfortable. Building positive dental habits early sets children up for a lifetime of healthy smiles.",
-    imageSrc: "/images/pediatric.jpeg",
+    imageSrc: "/images/pediatric.webp",
     heroAlt: "Child receiving gentle dental check-up",
     category: "preventive",
     doctorId: "dr-divya",
@@ -329,7 +329,7 @@ const treatmentEntries = [
     summary: "Experience stress-free dentistry with advanced laser techniques for faster healing and minimal discomfort.",
     description:
       "Laser dentistry uses concentrated light energy to perform a wide range of dental procedures with exceptional precision. Lasers can treat gum disease, remove decay, contour gum tissue, and assist in whitening — often without the need for traditional instruments or extensive anaesthesia. The result is less discomfort, minimal bleeding, and faster recovery.",
-    imageSrc: "/images/laser_dentistry.jpg",
+    imageSrc: "/images/laser_dentistry.webp",
     heroAlt: "Laser dental treatment being performed",
     category: "specialty",
     doctorId: "dr-divya",
@@ -368,7 +368,7 @@ const treatmentEntries = [
     summary: "Transform your smile with a personalised plan combining cosmetic and restorative treatments.",
     description:
       "A smile makeover is a comprehensive, personalised treatment plan that combines two or more cosmetic and restorative procedures to achieve your ideal smile. Each plan is tailored to your facial features, skin tone, and personal goals — addressing colour, shape, alignment, and overall harmony. The result is a smile that looks natural, healthy, and uniquely yours.",
-    imageSrc: "/images/smile.jpeg",
+    imageSrc: "/images/smile.webp",
     heroAlt: "Patient with a transformed smile after a smile makeover",
     category: "cosmetic",
     doctorId: "dr-divya",
@@ -408,7 +408,7 @@ const treatmentEntries = [
     summary: "Healthy gums are the foundation of a beautiful smile. We treat and prevent gum disease effectively with gentle periodontal care.",
     description:
       "Gum disease (periodontal disease) is one of the most common causes of tooth loss in adults, yet it is largely preventable and treatable when caught early. Our gum treatments range from professional scaling and root planing to advanced periodontal therapy — all aimed at eliminating infection, restoring gum health, and protecting the supporting structures of your teeth.",
-    imageSrc: "/images/periodontics.jpg",
+    imageSrc: "/images/periodontics.webp",
     heroAlt: "Gum disease treatment and periodontal care",
     category: "preventive",
     doctorId: "dr-divya",
@@ -447,7 +447,7 @@ const treatmentEntries = [
     summary: "When a tooth cannot be saved, our gentle extraction procedure relieves pain and prepares your smile for the next step.",
     description:
       "Tooth extraction is the removal of a tooth from its socket in the jawbone. While we always explore options to save a natural tooth first, extraction becomes necessary for severely decayed, fractured, or impacted teeth. Using precise techniques and effective anaesthesia, extraction at Phoenix Dental Care is as gentle and comfortable as possible, with clear aftercare guidance.",
-    imageSrc: "/images/restorative.jpeg",
+    imageSrc: "/images/restorative.webp",
     heroAlt: "Safe and gentle tooth extraction procedure",
     category: "restorative",
     doctorId: "dr-divya",

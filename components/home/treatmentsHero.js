@@ -2,14 +2,17 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+
+const MotionImage = motion(Image);
 
 export default function TreatmentHero() {
   const initialTreatments = [
-    { name: "Painless & Laser Dentistry", image_src: "/images/laser_dentistry.jpg", alt: "Dentist using a dental curing light while the patient wears protective glasses" },
-    { name: "Cosmetic Dentistry", image_src: "/images/cosmetic.jpg", alt: "Smiling woman checking her teeth in a hand mirror after cosmetic dental care" },
-    { name: "Braces & Aligners", image_src: "/images/braces.jpg", alt: "Dentist adjusting metal braces with orthodontic pliers" },
-    { name: "Smile Makeover", image_src: "/images/smile.jpeg", alt: "Smile design guide lines drawn over a woman's smile" },
-    { name: "Root Canal Treatment", image_src: "/images/root_canal.jpg", alt: "Dentist treating a patient's tooth with a dental handpiece" },
+    { name: "Painless & Laser Dentistry", image_src: "/images/laser_dentistry.webp", alt: "Dentist using a dental curing light while the patient wears protective glasses" },
+    { name: "Cosmetic Dentistry", image_src: "/images/cosmetic.webp", alt: "Smiling woman checking her teeth in a hand mirror after cosmetic dental care" },
+    { name: "Braces & Aligners", image_src: "/images/braces.webp", alt: "Dentist adjusting metal braces with orthodontic pliers" },
+    { name: "Smile Makeover", image_src: "/images/smile.webp", alt: "Smile design guide lines drawn over a woman's smile" },
+    { name: "Root Canal Treatment", image_src: "/images/root_canal.webp", alt: "Dentist treating a patient's tooth with a dental handpiece" },
   ];
 
   const [treatments, setTreatments] = useState(initialTreatments);
@@ -18,11 +21,10 @@ export default function TreatmentHero() {
   const rotate = () => {
     setTreatments((prev) => {
       const [first, ...rest] = prev;
-      return [...rest, first]; // LIFO rotation
+      return [...rest, first];
     });
   };
 
-  // ✅ Auto Play
   useEffect(() => {
     startAutoPlay();
     return stopAutoPlay;
@@ -32,7 +34,7 @@ export default function TreatmentHero() {
     stopAutoPlay();
     intervalRef.current = setInterval(() => {
       rotate();
-    }, 4000); // 4 seconds
+    }, 4000);
   };
 
   const stopAutoPlay = () => {
@@ -45,7 +47,7 @@ export default function TreatmentHero() {
       ...treatments.filter((t) => t.image_src !== clickedItem.image_src),
     ];
     setTreatments(reordered);
-    startAutoPlay(); // restart autoplay after manual click
+    startAutoPlay();
   };
 
   const active = treatments[0];
@@ -58,12 +60,15 @@ export default function TreatmentHero() {
     >
       {/* MAIN IMAGE */}
       <div className="relative w-[100%] mx-auto overflow-hidden rounded-2xl shadow-xl">
-
         <AnimatePresence mode="wait">
-          <motion.img
+          <MotionImage
             key={active.image_src}
             src={active.image_src}
             alt={active.alt}
+            width={468}
+            height={240}
+            sizes="(max-width: 768px) 100vw, 468px"
+            priority
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.05 }}
@@ -88,11 +93,14 @@ export default function TreatmentHero() {
       {/* THUMBNAILS */}
       <div className="absolute -bottom-6 left-6 flex gap-3">
         {treatments.slice(1).map((t) => (
-          <motion.img
+          <MotionImage
             key={t.image_src}
             layout
             src={t.image_src}
             alt={t.alt}
+            width={56}
+            height={56}
+            sizes="56px"
             onClick={() => handleClick(t)}
             whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300 }}

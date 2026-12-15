@@ -2,6 +2,8 @@ import "./globals.css";
 import { Montserrat, Inter } from "next/font/google";
 import Header from "../components/Header";
 import Footer from "../components/footer";
+import BottomContactBar from "../components/BottomContactBar";
+import MotionProvider from "../components/MotionProvider";
 import { SITE_URL } from "./utils/config";
 
 const montserrat = Montserrat({
@@ -46,10 +48,13 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${montserrat.variable} ${inter.variable}`}>
-      <body className="bg-white text-gray-700">
-        <Header />
-        {children}
-        <Footer />
+      <body className="bg-white text-gray-700 pb-20 md:pb-0">
+        <MotionProvider>
+          <Header />
+          {children}
+          <Footer />
+          <BottomContactBar />
+        </MotionProvider>
       </body>
     </html>
   );

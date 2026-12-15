@@ -1,11 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { practiceInfo } from "../app/utils/config";
 
-function encode(data) {
-  return Object.keys(data)
-    .map((key) => encodeURIComponent(key) + "=" + encodeURIComponent(data[key]))
-    .join("&");
+function buildWhatsAppMessage(fields) {
+  return [
+    `Hello ${practiceInfo.name},`,
+    "",
+    "I would like to send an appointment enquiry.",
+    "",
+    `Name: ${fields.name.trim()}`,
+    `Phone: ${fields.phone.trim()}`,
+    fields.email.trim() && `Email: ${fields.email.trim()}`,
+    `Message: ${fields.message.trim()}`,
+    fields["preferred-date"] && `Preferred date: ${fields["preferred-date"]}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 export default function ContactForm() {
@@ -22,7 +33,7 @@ export default function ContactForm() {
   function validate() {
     const e = {};
     if (!fields.name.trim() || fields.name.trim().length < 2) e.name = "Please enter your full name.";
-    if (!fields.phone.trim() || !/^\d{10,}$/.test(fields.phone.replace(/\s/g, "")))
+    if (fields.phone.replace(/\D/g, "").length < 10)
       e.phone = "Please enter a valid phone number (at least 10 digits).";
     if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email))
       e.email = "Please enter a valid email address.";
@@ -42,34 +53,36 @@ export default function ContactForm() {
     if (errors[e.target.name]) setErrors((prev) => ({ ...prev, [e.target.name]: undefined }));
   }
 
-  async function handleSubmit(e) {
+  const whatsappUrl = `https://wa.me/${practiceInfo.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+    buildWhatsAppMessage(fields)
+  )}`;
+
+  function handleSubmit(e) {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setStatus("submitting");
-    try {
-      await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encode({ "form-name": "contact", ...fields }),
-      });
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    }
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setStatus("handoff");
   }
 
-  if (status === "success") {
+  if (status === "handoff") {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center">
-        <div className="text-4xl mb-4">✅</div>
-        <h3 className="text-xl font-semibold text-green-800 mb-2">Message Received!</h3>
+      <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center" role="status">
+        <h3 className="text-xl font-semibold text-green-800 mb-2">Continue in WhatsApp</h3>
         <p className="text-green-700">
-          Thank you! We&apos;ve received your message and will contact you shortly to confirm your appointment.
+          Review your message in WhatsApp and tap Send to deliver it to the clinic.
         </p>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-block bg-green-700 text-white px-5 py-3 rounded-xl text-sm font-medium hover:bg-green-800 transition"
+        >
+          Open WhatsApp
+        </a>
       </div>
     );
   }
@@ -82,14 +95,10 @@ export default function ContactForm() {
   return (
     <form
       name="contact"
-      method="POST"
-      // data-netlify="true"
       onSubmit={handleSubmit}
       noValidate
       className="flex flex-col gap-5"
     >
-      <input type="hidden" name="form-name" value="contact" />
-
       <div>
         <label htmlFor="name" className="block text-sm font-medium mb-1">
           Full Name <span className="text-red-500">*</span>
@@ -103,7 +112,6 @@ export default function ContactForm() {
           aria-describedby={errors.name ? "name-error" : undefined}
           value={fields.name}
           onChange={handleChange}
-          disabled={status === "submitting"}
           className={inputClass("name")}
           placeholder="Your full name"
         />
@@ -123,7 +131,6 @@ export default function ContactForm() {
           aria-describedby={errors.phone ? "phone-error" : undefined}
           value={fields.phone}
           onChange={handleChange}
-          disabled={status === "submitting"}
           className={inputClass("phone")}
           placeholder="+91 XXXXX XXXXX"
         />
@@ -141,7 +148,6 @@ export default function ContactForm() {
           aria-describedby={errors.email ? "email-error" : undefined}
           value={fields.email}
           onChange={handleChange}
-          disabled={status === "submitting"}
           className={inputClass("email")}
           placeholder="your@email.com"
         />
@@ -161,7 +167,6 @@ export default function ContactForm() {
           aria-describedby={errors.message ? "message-error" : undefined}
           value={fields.message}
           onChange={handleChange}
-          disabled={status === "submitting"}
           className={inputClass("message")}
           placeholder="Tell us about your dental concern or the treatment you're interested in..."
         />
@@ -179,7 +184,6 @@ export default function ContactForm() {
           aria-describedby={errors["preferred-date"] ? "date-error" : undefined}
           value={fields["preferred-date"]}
           onChange={handleChange}
-          disabled={status === "submitting"}
           className={inputClass("preferred-date")}
         />
         {errors["preferred-date"] && (
@@ -187,18 +191,11 @@ export default function ContactForm() {
         )}
       </div>
 
-      {status === "error" && (
-        <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded-xl p-3">
-          Something went wrong. Please try again or call us directly at +91 90032 26380.
-        </p>
-      )}
-
       <button
         type="submit"
-        disabled={status === "submitting"}
-        className="bg-primary text-white px-8 py-3 rounded-xl shadow hover:scale-105 transition font-medium disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+        className="bg-primary text-white px-8 py-3 rounded-xl shadow hover:scale-105 transition font-medium"
       >
-        {status === "submitting" ? "Sending…" : "Send Message"}
+        Submit
       </button>
     </form>
   );
